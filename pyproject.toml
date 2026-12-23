@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vbio-core"
+version = "0.1.0"
+description = "Universal pure-Python umbrella hub for vBio native GPU inference, design, and serving engines across proteins (vprot), genomics (vdna), and future biomolecular arms"
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "vBio Project Contributors" }]
+requires-python = ">=3.10"
+keywords = [
+    "bioinformatics",
+    "structural-biology",
+    "genomics",
+    "protein-design",
+    "foundation-models",
+    "inference-engine",
+    "vbio",
+    "vprot",
+    "vdna",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://vbio.dev/"
+Documentation = "https://vbio.dev/"
+Repository = "https://github.com/vbio-project/vbio"
+Issues = "https://github.com/vbio-project/vbio/issues"
+
+[project.optional-dependencies]
+prot = ["vprot>=0.2.0"]
+dna = ["vdna>=0.1.0"]
+yaml = ["pyyaml>=6.0"]
+all = [
+    "vprot>=0.2.0",
+    "vdna>=0.1.0",
+    "pyyaml>=6.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+vbio = "vbio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vbio*"]
+
+[tool.setuptools.package-data]
+"vbio" = ["SKILL.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

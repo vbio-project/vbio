@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run pytest
+        run: pytest -v
+
+  wheel-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel and verify packaged files
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip wheel --no-deps --no-build-isolation -w dist .
+          python - <<'PY'
+          import glob, zipfile
+          wheels = glob.glob("dist/vbio_core-*.whl")
+          assert len(wheels) == 1, wheels
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+          assert "vbio/SKILL.md" in names, f"SKILL.md missing from wheel: {sorted(names)}"
+          assert any(n.endswith("/licenses/LICENSE") or n.endswith("LICENSE") for n in names), sorted(names)
+          assert any(n.endswith("/licenses/NOTICE") or n.endswith("NOTICE") for n in names), sorted(names)
+          print("Wheel contents verified:", wheels[0])
+          PY
+
+      - name: Install wheel into clean venv and smoke-test CLI
+        run: |
+          python -m venv /tmp/vbio-wheel-venv
+          /tmp/vbio-wheel-venv/bin/pip install --no-deps dist/vbio_core-*.whl
+          /tmp/vbio-wheel-venv/bin/vbio --version
+          /tmp/vbio-wheel-venv/bin/vbio info --json
+          /tmp/vbio-wheel-venv/bin/vbio schema --format mcp > /dev/null
+          /tmp/vbio-wheel-venv/bin/vbio skill | grep -q "vBio Agent Operating Playbook"
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n' | /tmp/vbio-wheel-venv/bin/vbio mcp | grep -q '"protocolVersion"'

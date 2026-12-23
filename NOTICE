@@ -1,0 +1,27 @@
+vBio — Universal Umbrella Hub for Biomolecular Inference, Design & Serving Engines
+===================================================================================
+
+Original code in `vbio/` and `tests/` is licensed under the Apache License,
+Version 2.0 (see `LICENSE`).
+
+`vbio` does NOT bundle, mirror, redistribute, or re-license any model weights,
+native GPU kernels, or upstream reference implementations.
+
+1. Modular Arms (`vbio.arms` plugins)
+   - Official arms such as `vprot` (https://github.com/vbio-project/vprot) and
+     `vdna` (https://github.com/vbio-project/vdna), as well as third-party
+     community arms discovered via `importlib.metadata` entry points
+     (`vbio.arms`), are separate packages governed by their own licenses and
+     `NOTICE` files.
+
+2. Model Weights & Upstream Licenses
+   - Model checkpoints are installed strictly opt-in from their official
+     upstream hosts and remain governed solely by their original authors'
+     licenses (not `vbio`'s Apache-2.0 code license).
+   - Non-commercial, source-available, or custom-terms checkpoints are gated
+     behind explicit upstream license display and `--accept-license`.
+
+3. `--upstream` Reference Passthrough
+   - Invoking `vbio run --upstream` passes execution directly to the official
+     upstream reference tool installed in the user's environment under that
+     upstream project's own license.
