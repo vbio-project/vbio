@@ -10,9 +10,10 @@ from vbio.types import ArmNotFoundError, ArmPlugin, EngineNotFoundError
 ENTRY_POINT_GROUP = "vbio.arms"
 
 # Informational catalog of official vBio ecosystem arms (never hard-imported).
+# PyPI distributions follow the `vbio-*` namespace while exposing clean imports/CLIs (`vprot`, `vdna`, `vsc`).
 KNOWN_ECOSYSTEM_ARMS: dict[str, dict[str, Any]] = {
     "vprot": {
-        "package": "vprot",
+        "package": "vbio-prot",
         "extra": "vbio-core[prot]",
         "modalities": ["protein", "antibody", "nanobody", "peptide", "all-atom"],
         "description": "Native GPU protein design, folding, inverse folding, pLM, and relaxation engines",
@@ -20,12 +21,20 @@ KNOWN_ECOSYSTEM_ARMS: dict[str, dict[str, Any]] = {
         "prefixes": ("vprot-",),
     },
     "vdna": {
-        "package": "vdna",
+        "package": "vbio-dna",
         "extra": "vbio-core[dna]",
         "modalities": ["dna", "genomics"],
         "description": "Native GPU genomic foundation model inference and serving (Evo 2 / StripedHyena2)",
         "homepage": "https://github.com/vbio-project/vdna",
         "prefixes": ("vdna-", "evo2"),
+    },
+    "vsc": {
+        "package": "vbio-sc",
+        "extra": "vbio-core[sc]",
+        "modalities": ["single-cell", "transcriptomics"],
+        "description": "Native GPU single-cell foundation model inference and serving",
+        "homepage": "https://github.com/vbio-project/vsc",
+        "prefixes": ("vsc-",),
     },
 }
 

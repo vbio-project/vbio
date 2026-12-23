@@ -28,13 +28,16 @@ pip install "git+https://github.com/vbio-project/vdna.git"
 
 ### From PyPI
 
+PyPI distributions use the clean `vbio-*` namespace (`vbio-core`, `vbio-prot`, `vbio-dna`, `vbio-sc`) while exposing concise Python imports and CLIs (`import vbio` / `vbio`, `import vprot` / `vprot`, `import vdna` / `vdna`, `import vsc` / `vsc`):
+
 ```bash
 # Core pure-Python hub only (import vbio / CLI: vbio)
 pip install vbio-core
 
-# With the protein arm (vProt), genomics arm (vDNA), or all arms + YAML config support
+# With the protein arm (vbio-prot), genomics arm (vbio-dna), single-cell arm (vbio-sc), or all
 pip install "vbio-core[prot]"
 pip install "vbio-core[dna]"
+pip install "vbio-core[sc]"
 pip install "vbio-core[all]"
 ```
 

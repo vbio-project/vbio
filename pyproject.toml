@@ -43,12 +43,13 @@ Repository = "https://github.com/vbio-project/vbio"
 Issues = "https://github.com/vbio-project/vbio/issues"
 
 [project.optional-dependencies]
-prot = ["vprot>=0.2.0"]
-dna = ["vdna>=0.1.0"]
+prot = ["vbio-prot>=0.2.0"]
+dna = ["vbio-dna>=0.1.0"]
+sc = ["vbio-sc>=0.1.0"]
 yaml = ["pyyaml>=6.0"]
 all = [
-    "vprot>=0.2.0",
-    "vdna>=0.1.0",
+    "vbio-prot>=0.2.0",
+    "vbio-dna>=0.1.0",
     "pyyaml>=6.0",
 ]
 dev = [
